@@ -29,7 +29,7 @@ Please read our [Code of Conduct](./CODE_OF_CONDUCT.md) and [Security Policy](./
 
 | Repository | Required Verification Commands (Run Twice) |
 | :--- | :--- |
-| **`02_OS`** | `python3 -m unittest discover -s scripts/tests -v`<br>`python3 -m unittest discover -s packages/02os-updater/tests -v`<br>`bash -n scripts/*.sh packages/*/PKGBUILD packages/*/*.install`<br>*(Plus `cargo test --locked --workspace --manifest-path components/02-agent/Cargo.toml` when syncing `02-agent`, and real UEFI VM tests for boot/installer changes)* |
+| **`02_OS`** | `python3 -m unittest discover -s scripts/tests -v`<br>`python3 -m unittest discover -s packages/02os-updater/tests -v`<br>`bash -c 'shopt -s nullglob; files=(scripts/*.sh packages/*/PKGBUILD packages/*/*.install); (( ${#files[@]} > 0 )) \|\| exit 1; for f in "${files[@]}"; do bash -n "$f" \|\| exit 1; done'`<br>*(Plus `cargo test --locked --workspace --manifest-path components/02-agent/Cargo.toml` when syncing `02-agent`, and real UEFI VM tests for boot/installer changes)* |
 | **`agent-runtime`** | `cargo fmt --all -- --check`<br>`cargo clippy --locked --workspace --all-targets -- -D warnings`<br>`cargo test --locked --workspace` |
 | **`agt`** | `go test -race ./...`<br>`go vet ./...`<br>`bash -n scripts/package.sh` |
 | **`avi`** | `node --experimental-strip-types --test app/src/lib/*.test.ts`<br>`npm run build`<br>`npx --prefix api tsc -p api/tsconfig.json --noEmit`<br>`cargo test --manifest-path src-tauri/Cargo.toml` |
